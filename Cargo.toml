@@ -1,0 +1,29 @@
+[package]
+name = "kms-signer"
+version = "0.1.0"
+edition = "2024"
+# Minimum rustc required by the AWS SDK crates below
+rust-version = "1.94.1"
+description = "OpenSSL provider for CLI signing with AWS KMS"
+license = "MIT-0"
+publish = false
+
+[lib]
+name = "kmssigner"
+# cdylib: the dlopen-able OpenSSL provider module the CLI
+#   loads at runtime via OSSL_provider_init — this is the shipped artifact.
+# lib:    lets the Rust test suite (tests/e2e/ + #[cfg(test)] units) link the
+#   crate and reach internal items; a pure cdylib cannot be linked by tests.
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+aws-config = "1.13"
+aws-sdk-kms = { version = "1.124", default-features = false, features = ["default-https-client", "rt-tokio"] }
+tokio = { version = "1.40", features = ["rt-multi-thread", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+debug = false
+lto = true
+strip = true

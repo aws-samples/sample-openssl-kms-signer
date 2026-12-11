@@ -1,0 +1,21 @@
+
+# Example usage:
+#   OPENSSL_CONF=$PWD/openssl-kms.cnf openssl dgst -sha256 -sign kms_key.pem -out sig msg.txt
+#
+# Prerequisite: the module must be findable — either installed into
+# MODULESDIR (./install.sh) or exported via OPENSSL_MODULES=./build.
+
+openssl_conf = openssl_init
+
+[openssl_init]
+providers = provider_sect
+
+[provider_sect]
+default = default_sect
+kmssigner = kmssigner_sect
+
+[default_sect]
+activate = 1
+
+[kmssigner_sect]
+activate = 1
